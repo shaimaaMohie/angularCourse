@@ -1,0 +1,19 @@
+.card .card-img-top {
+    height: 200px;
+    object-fit: cover;
+}
+.card ul img {
+    height: 50px;
+    object-fit: cover;
+    border: 1px solid #ddd;
+}
+.card h3 {
+    height: 40px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}
+.card p {
+    height: 100px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+}

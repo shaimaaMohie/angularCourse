@@ -1,0 +1,59 @@
+<div class="container-fluid">
+    <!-- role section -->
+    <div class="row">
+        <div class="col-12 text-center my-5">
+            @if(role == 'admin') {
+            <h2>Welcome, {{role}}!</h2>
+            }
+            @else {
+            <div class="alert alert-danger" role="alert">
+                please register first!
+            </div>
+            }
+        </div>
+    </div>
+    <!-- Search Section -->
+    <div class="row my-5 justify-content-center">
+        <div class="col-6">
+            <div class="d-flex justify-content-center align-items-center gap-2">
+                <input type="text" class="form-control" [(ngModel)]="productSearch" placeholder="Search products...">
+                <button type="submit" class="btn btn-primary" (click)="clear()">clear</button>
+            </div>
+        </div>
+        <div class="col-12 text-center my-5">
+            <h3>search about {{productSearch}}</h3>
+        </div>
+    </div>
+    <!-- Products Section -->
+    <div class="row">
+        @for (product of productList; track product.id) {
+        <div class="col-lg-3 col-md-4 col-6 my-3">
+            <div class="card" [class]="{
+                'border-danger': !product.onSale,
+                'border-success': product.onSale,
+                'opacity-25': !product.title.toLowerCase().includes(productSearch.toLowerCase()) && productSearch
+        }">
+                <img [src]="product.imageCover" class="card-img-top" [alt]="product.title">
+                <div class="card-body">
+                    <h3>{{product.title}}</h3>
+                    <p class="card-text">{{product.description}}</p>
+                    <ul class="d-flex list-unstyled gap-2 justify-content-center">
+                        @for (imgSrc of product.images; track $index) {
+                        <li><img [src]="imgSrc" [alt]="product.title" class="w-100"></li>
+                        }
+                    </ul>
+                </div>
+                <div class="card-footer d-flex justify-content-between">
+                    <span>{{product.price}}</span>
+                    <span>{{product.quantity}}</span>
+                </div>
+            </div>
+        </div>
+        }
+        @empty {
+        <div class="col-12 text-center my-5">
+            <h1 class="fw-bold">No products available.</h1>
+        </div>
+        }
+    </div>
+</div>

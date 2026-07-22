@@ -1,0 +1,8 @@
+footer h3 {
+    text-transform: uppercase;
+    font-weight: bold;
+}
+footer ul li a {
+    color: #fff;
+    font-size: 20px;
+}
